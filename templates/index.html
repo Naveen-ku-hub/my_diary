@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Diary</title>
+</head>
+<body>
+    <h1>My Digital Diary 📖</h1>
+    <a href="{{ url_for('add_entry') }}">✍️ Write Today's Thought</a>
+    <hr>
+
+    {% for entry in entries %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <h3>{{ entry.title }}</h3>
+            <small>{{ entry.date }}</small>
+            <p>{{ entry.content }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>
